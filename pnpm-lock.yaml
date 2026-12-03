@@ -49,8 +49,8 @@ importers:
         specifier: ^1.59.1
         version: 1.59.1
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
     devDependencies:
       '@cloudflare/workers-types':
         specifier: ^5.0.0
@@ -80,8 +80,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra-plugin-stealth
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       terser:
         specifier: ^5.44.1
         version: 5.44.1
@@ -152,7 +152,7 @@ importers:
         version: 2.0.0(playwright-core@1.58.0)(playwright@1.59.1)(supports-color@10.2.2)
       '@zorilla/puppeteer-extra':
         specifier: ^2.0.2
-        version: 2.0.2(puppeteer-core@25.1.0)(puppeteer@25.1.0)(supports-color@10.2.2)
+        version: 2.0.2(puppeteer-core@26.0.0(yauzl@2.10.0))(puppeteer@26.0.0(yauzl@2.10.0))(supports-color@10.2.2)
       '@zorilla/puppeteer-extra-plugin':
         specifier: workspace:*
         version: link:../puppeteer-extra-plugin
@@ -176,8 +176,8 @@ importers:
         specifier: ^1.58.0
         version: 1.58.0
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       typescript:
         specifier: ^7.0.0
         version: 7.0.2
@@ -210,8 +210,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra-plugin
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       typescript:
         specifier: ^7.0.0
         version: 7.0.2
@@ -229,7 +229,7 @@ importers:
         version: 2.0.0(playwright-core@1.59.1)(playwright@1.59.1)(supports-color@10.2.2)
       '@zorilla/puppeteer-extra':
         specifier: ^2.0.2
-        version: 2.0.2(puppeteer-core@25.1.0)(puppeteer@25.1.0)(supports-color@10.2.2)
+        version: 2.0.2(puppeteer-core@26.0.0(yauzl@2.10.0))(puppeteer@26.0.0(yauzl@2.10.0))(supports-color@10.2.2)
       debug:
         specifier: ^4.4.3
         version: 4.4.3(supports-color@10.2.2)
@@ -247,8 +247,8 @@ importers:
         specifier: ^5.0.0
         version: 5.0.0(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@5.0.0)
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       typescript:
         specifier: ^7.0.0
         version: 7.0.2
@@ -260,7 +260,7 @@ importers:
     dependencies:
       '@ghostery/adblocker-puppeteer':
         specifier: ^2.14.1
-        version: 2.14.1(puppeteer@25.1.0)
+        version: 2.14.1(puppeteer@26.0.0(yauzl@2.10.0))
       '@zorilla/puppeteer-extra-plugin':
         specifier: workspace:*
         version: link:../puppeteer-extra-plugin
@@ -284,8 +284,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       typescript:
         specifier: ^7.0.0
         version: 7.0.2
@@ -312,8 +312,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -325,7 +325,7 @@ importers:
         version: 2.0.0(playwright-core@1.59.1)(playwright@1.59.1)(supports-color@10.2.2)
       '@zorilla/puppeteer-extra':
         specifier: ^2.0.2
-        version: 2.0.2(puppeteer-core@25.1.0)(puppeteer@25.1.0)(supports-color@10.2.2)
+        version: 2.0.2(puppeteer-core@26.0.0(yauzl@2.10.0))(puppeteer@26.0.0(yauzl@2.10.0))(supports-color@10.2.2)
       '@zorilla/puppeteer-extra-plugin':
         specifier: workspace:*
         version: link:../puppeteer-extra-plugin
@@ -340,8 +340,8 @@ importers:
         specifier: ^5.0.0
         version: 5.0.0(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))(vitest@5.0.0)
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -368,8 +368,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -381,7 +381,7 @@ importers:
         version: 2.0.0(playwright-core@1.59.1)(playwright@1.59.1)(supports-color@10.2.2)
       '@zorilla/puppeteer-extra':
         specifier: ^2.0.2
-        version: 2.0.2(puppeteer-core@25.1.0)(puppeteer@25.1.0)(supports-color@10.2.2)
+        version: 2.0.2(puppeteer-core@26.0.0(yauzl@2.10.0))(puppeteer@26.0.0(yauzl@2.10.0))(supports-color@10.2.2)
       '@zorilla/puppeteer-extra-plugin':
         specifier: workspace:*
         version: link:../puppeteer-extra-plugin
@@ -420,8 +420,8 @@ importers:
         specifier: ^24.10.9
         version: 24.10.9
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -451,8 +451,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra-plugin-user-preferences
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -482,8 +482,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra-plugin-user-preferences
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -516,8 +516,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       typescript:
         specifier: ^7.0.0
         version: 7.0.2
@@ -556,8 +556,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -593,8 +593,8 @@ importers:
         specifier: ^3.3.6
         version: 3.3.6(supports-color@10.2.2)
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -624,8 +624,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -661,8 +661,8 @@ importers:
         specifier: workspace:*
         version: link:../puppeteer-extra
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       vitest:
         specifier: ^5.0.0
         version: 5.0.0(@types/node@24.10.9)(@vitest/coverage-v8@5.0.0)(vite@7.3.1(@types/node@24.10.9)(terser@5.46.0)(tsx@4.21.0)(yaml@2.9.0))
@@ -688,8 +688,8 @@ importers:
         specifier: ^1.59.1
         version: 1.59.1
       puppeteer:
-        specifier: ^25.0.0
-        version: 25.1.0
+        specifier: ^26.0.0
+        version: 26.0.0(yauzl@2.10.0)
       typescript:
         specifier: ^7.0.0
         version: 7.0.2
@@ -1530,14 +1530,17 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@puppeteer/browsers@3.0.4':
-    resolution: {integrity: sha512-HGM8iAmGTf+Y7t0373szVbTmt3d7vPkYL/1bpOkOFO0YUYLgSeuYBCzESklogNPvOBnZ/MRD5f07OkpqH1trtA==}
+  '@puppeteer/browsers@3.3.1':
+    resolution: {integrity: sha512-uPUGYSnpCmCbCgY+eGXeneCDeLmNOjNxeyyXhxPyYRg/E6ZKQqsNDB+njfrtFqRuv3I/n/Gt1xNc+yeqatR3Xw==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
       proxy-agent: '>=8.0.1'
+      yauzl: ^2.10.0 || ^3.4.0
     peerDependenciesMeta:
       proxy-agent:
+        optional: true
+      yauzl:
         optional: true
 
   '@remusao/guess-url-type@2.1.0':
@@ -2211,8 +2214,8 @@ packages:
     peerDependencies:
       devtools-protocol: '*'
 
-  chromium-bidi@16.0.1:
-    resolution: {integrity: sha512-J63PGu/9PpeCwLIcKYyzWP6yaVL5pxuBc0shlYCYM8BaAkmlwiQboXO1iNbOgSDbVklEyYFfNEcHD8oOAWacUA==}
+  chromium-bidi@157.0.8090-0:
+    resolution: {integrity: sha512-KJw7IQgqXwxpJgJlEIPg5mr2ZoqA+jkTRtc5EABI7sUJ3bu3cpI7NuEBoj4Gn1AsF78CaT9So5WQWspK3/wYag==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0'}
     peerDependencies:
       devtools-protocol: '*'
@@ -2363,8 +2366,8 @@ packages:
   devtools-protocol@0.0.1534754:
     resolution: {integrity: sha512-26T91cV5dbOYnXdJi5qQHoTtUoNEqwkHcAyu/IKtjIAxiEqPMrDiRkDOPWVsGfNZGmlQVHQbZRSjD8sxagWVsQ==}
 
-  devtools-protocol@0.0.1624250:
-    resolution: {integrity: sha512-YFAat/lOiIk0ARmBweG+ygrEcbZrq5B9urRyUoeQKp53MlidHXE2TmTbxKcaXoQj7u/aX+jebDO4BW55rs0WwA==}
+  devtools-protocol@0.0.1724436:
+    resolution: {integrity: sha512-GcO1782pvzpmY4pQO1zjr8WZ95Wv8GodOs0v5J9QWwLGulTzfYIYECEd9iUsnqJmcehu+VMKxZquvjY8T2jhAA==}
 
   dom-serializer@3.1.1:
     resolution: {integrity: sha512-4MEa38/QexBob6gFNwu+EGdWvhJ1OKuNwdYY3Y3NyeWDQfnGeDYQUDfIRzWu5B5gsv03so2Uxd28YC6zrsx3Lw==}
@@ -2929,8 +2932,8 @@ packages:
   libphonenumber-js@1.12.37:
     resolution: {integrity: sha512-rDU6bkpuMs8YRt/UpkuYEAsYSoNuDEbrE41I3KNvmXREGH6DGBJ8Wbak4by29wNOQ27zk4g4HL82zf0OGhwRuw==}
 
-  lilconfig@3.1.3:
-    resolution: {integrity: sha512-/vlFKAoH5Cgt3Ie+JLhRbwOsCQePABiU3tJ1egGvyQ+33R/vcwM2Zl2QR/LzjsBeItPt3oSVXapn+m4nQDvpzw==}
+  lilconfig@3.1.5:
+    resolution: {integrity: sha512-aRAOI9Ia43ygL4o1EOmC/sc/0OFxrm7qcQngiIyWaqVnSnz932ybJ07zyCcgMNGSDP8Yxaf88Xj1zHEXmvQ4SA==}
     engines: {node: '>=14'}
 
   linkinator@8.0.0:
@@ -3060,8 +3063,8 @@ packages:
   mock-stdin@1.0.0:
     resolution: {integrity: sha512-tukRdb9Beu27t6dN+XztSRHq9J0B/CoAOySGzHfn8UTfmqipA5yNT/sDUEyYdAV3Hpka6Wx6kOMxuObdOex60Q==}
 
-  modern-tar@0.7.6:
-    resolution: {integrity: sha512-sweCIVXzx1aIGTCdzcMlSZt1h8k5Tmk08VNAuRk3IU28XamGiOH5ypi11g6De2CH7PhYqSSnGy2A/EFhbWnVKg==}
+  modern-tar@0.8.7:
+    resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
     engines: {node: '>=18.0.0'}
 
   ms@2.1.2:
@@ -3267,12 +3270,12 @@ packages:
     resolution: {integrity: sha512-vt1zc2ME0kHBn7ZDOqLvgvrYD5bqNv5y2ZNXzYnCv8DEtZGw/zKhljlrGuImxptZ4rq+QI9dFGrUIYqG4/IQzA==}
     engines: {node: '>=18'}
 
-  puppeteer-core@25.1.0:
-    resolution: {integrity: sha512-jKzy5y4WG6uNuFbTWgW1D7mqoT9o0nllc/6a1DGF775T1mPmgw3scdFEtEq67yVFikavQmbYq6NLfbTfxHSlqQ==}
+  puppeteer-core@26.0.0:
+    resolution: {integrity: sha512-GNnGKv4g7uXepoXMsQGt8ghgongs9MKF/lzN5RDlbpEY0IOY9G46NfHZmw1IcEUyB9ufeAZh+PZ6NdvJkHzvBQ==}
     engines: {node: '>=22.12.0'}
 
-  puppeteer@25.1.0:
-    resolution: {integrity: sha512-7L6/0JM7XStK99lIL4xQySyNEXNfII6pk0BxkI5kKBTOhR7AsoQiv067YTsE/rIXxQiq9ajlO4WcqBjS/FWK1A==}
+  puppeteer@26.0.0:
+    resolution: {integrity: sha512-68uLqSYpk1DZ2sSjmlrmnPIACEbyRYSyuKOhl0pCFXcR49wZ5YzaAHBdBnUMwOGj4JBQZcuzWg0+Xz9MLy5F0w==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -3558,8 +3561,8 @@ packages:
   typed-query-selector@2.12.0:
     resolution: {integrity: sha512-SbklCd1F0EiZOyPiW192rrHZzZ5sBijB6xM+cpmrwDqObvdtunOHHIk9fCGsoK5JVIYXoyEp4iEdE3upFH3PAg==}
 
-  typed-query-selector@2.12.2:
-    resolution: {integrity: sha512-EOPFbyIub4ngnEdqi2yOcNeDLaX/0jcE1JoAXQDDMIthap7FoN795lc/SHfIq2d416VufXpM8z/lD+WRm2gfOQ==}
+  typed-query-selector@2.12.4:
+    resolution: {integrity: sha512-lF6/OY655DSWZeuNovde8TZhju6QyC0Xtav57b07oZQ1EQvfSowA3+WfLEhvFJOc9sVfAtW5hie1lGIppOqbpQ==}
 
   typedarray@0.0.6:
     resolution: {integrity: sha512-/aCDEGatGvZ2BIk+HmLf4ifCJFwvKFNb9/JeZPMulfgFracn9QFcAf5GO8B/mweUjSoblS5In0cWhqpfs/5PQA==}
@@ -3709,8 +3712,8 @@ packages:
   webdriver-bidi-protocol@0.3.10:
     resolution: {integrity: sha512-5LAE43jAVLOhB/QqX4bwSiv0Hg1HBfMmOuwBSXHdvg4GMGu9Y0lIq7p4R/yySu6w74WmaR4GM4H9t2IwLW7hgw==}
 
-  webdriver-bidi-protocol@0.4.2:
-    resolution: {integrity: sha512-VSV+fzfChirL3e7jay2yUC7B4HQCGtEWEg/MSSQbK+qWbqeGlRLlXTzPpYr3XGUvbpDHumWZBJxgesg4N7dbtA==}
+  webdriver-bidi-protocol@1.0.2:
+    resolution: {integrity: sha512-nghazPI+J5RrLZ+qb6vMjC6l1/tnwqr2muVEax4Ufd6eIdcjeqNnhLsAxTG9s+7Zf4umgf0DrEwDC8CoU91nAA==}
 
   when-exit@2.1.5:
     resolution: {integrity: sha512-VGkKJ564kzt6Ms1dbgPP/yuIoQCrsFAnRbptpC5wOEsDaNsbCB2bnfnaA8i/vRs5tjUSEOtIuvl9/MyVsvQZCg==}
@@ -3794,8 +3797,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3863,6 +3866,9 @@ packages:
 
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
@@ -4323,11 +4329,11 @@ snapshots:
 
   '@ghostery/adblocker-extended-selectors@2.14.1': {}
 
-  '@ghostery/adblocker-puppeteer@2.14.1(puppeteer@25.1.0)':
+  '@ghostery/adblocker-puppeteer@2.14.1(puppeteer@26.0.0(yauzl@2.10.0))':
     dependencies:
       '@ghostery/adblocker': 2.14.1
       '@ghostery/adblocker-content': 2.14.1
-      puppeteer: 25.1.0
+      puppeteer: 26.0.0(yauzl@2.10.0)
       tldts-experimental: 7.0.28
 
   '@ghostery/adblocker@2.14.1':
@@ -4540,10 +4546,12 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@puppeteer/browsers@3.0.4':
+  '@puppeteer/browsers@3.3.1(yauzl@2.10.0)':
     dependencies:
-      modern-tar: 0.7.6
-      yargs: 17.7.2
+      modern-tar: 0.8.7
+      yargs: 18.0.0
+    optionalDependencies:
+      yauzl: 2.10.0
 
   '@remusao/guess-url-type@2.1.0': {}
 
@@ -4832,14 +4840,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@zorilla/puppeteer-extra@2.0.2(puppeteer-core@25.1.0)(puppeteer@25.1.0)(supports-color@10.2.2)':
+  '@zorilla/puppeteer-extra@2.0.2(puppeteer-core@26.0.0(yauzl@2.10.0))(puppeteer@26.0.0(yauzl@2.10.0))(supports-color@10.2.2)':
     dependencies:
       '@types/debug': 4.1.12
       debug: 4.4.3(supports-color@10.2.2)
       deepmerge: 4.3.1
     optionalDependencies:
-      puppeteer: 25.1.0
-      puppeteer-core: 25.1.0
+      puppeteer: 26.0.0(yauzl@2.10.0)
+      puppeteer-core: 26.0.0(yauzl@2.10.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -5088,11 +5096,11 @@ snapshots:
       mitt: 3.0.1
       zod: 3.25.76
 
-  chromium-bidi@16.0.1(devtools-protocol@0.0.1624250):
+  chromium-bidi@157.0.8090-0(devtools-protocol@0.0.1724436):
     dependencies:
-      devtools-protocol: 0.0.1624250
+      devtools-protocol: 0.0.1724436
       mitt: 3.0.1
-      zod: 3.25.76
+      zod: 4.6.7
 
   class-validator@0.14.3:
     dependencies:
@@ -5243,7 +5251,7 @@ snapshots:
 
   devtools-protocol@0.0.1534754: {}
 
-  devtools-protocol@0.0.1624250: {}
+  devtools-protocol@0.0.1724436: {}
 
   dom-serializer@3.1.1:
     dependencies:
@@ -5848,7 +5856,7 @@ snapshots:
 
   libphonenumber-js@1.12.37: {}
 
-  lilconfig@3.1.3: {}
+  lilconfig@3.1.5: {}
 
   linkinator@8.0.0:
     dependencies:
@@ -5998,7 +6006,7 @@ snapshots:
 
   mock-stdin@1.0.0: {}
 
-  modern-tar@0.7.6: {}
+  modern-tar@0.8.7: {}
 
   ms@2.1.2: {}
 
@@ -6210,31 +6218,33 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  puppeteer-core@25.1.0:
+  puppeteer-core@26.0.0(yauzl@2.10.0):
     dependencies:
-      '@puppeteer/browsers': 3.0.4
-      chromium-bidi: 16.0.1(devtools-protocol@0.0.1624250)
-      devtools-protocol: 0.0.1624250
-      typed-query-selector: 2.12.2
-      webdriver-bidi-protocol: 0.4.2
-      ws: 8.21.0
+      '@puppeteer/browsers': 3.3.1(yauzl@2.10.0)
+      chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1724436)
+      devtools-protocol: 0.0.1724436
+      typed-query-selector: 2.12.4
+      webdriver-bidi-protocol: 1.0.2
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
       - utf-8-validate
+      - yauzl
 
-  puppeteer@25.1.0:
+  puppeteer@26.0.0(yauzl@2.10.0):
     dependencies:
-      '@puppeteer/browsers': 3.0.4
-      chromium-bidi: 16.0.1(devtools-protocol@0.0.1624250)
-      devtools-protocol: 0.0.1624250
-      lilconfig: 3.1.3
-      puppeteer-core: 25.1.0
-      typed-query-selector: 2.12.2
+      '@puppeteer/browsers': 3.3.1(yauzl@2.10.0)
+      chromium-bidi: 157.0.8090-0(devtools-protocol@0.0.1724436)
+      devtools-protocol: 0.0.1724436
+      lilconfig: 3.1.5
+      puppeteer-core: 26.0.0(yauzl@2.10.0)
+      typed-query-selector: 2.12.4
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
       - utf-8-validate
+      - yauzl
 
   readable-stream@2.3.8:
     dependencies:
@@ -6593,7 +6603,7 @@ snapshots:
 
   typed-query-selector@2.12.0: {}
 
-  typed-query-selector@2.12.2: {}
+  typed-query-selector@2.12.4: {}
 
   typedarray@0.0.6: {}
 
@@ -6742,7 +6752,7 @@ snapshots:
 
   webdriver-bidi-protocol@0.3.10: {}
 
-  webdriver-bidi-protocol@0.4.2: {}
+  webdriver-bidi-protocol@1.0.2: {}
 
   when-exit@2.1.5: {}
 
@@ -6822,7 +6832,7 @@ snapshots:
 
   ws@8.19.0: {}
 
-  ws@8.21.0: {}
+  ws@8.23.1: {}
 
   y18n@4.0.3: {}
 
@@ -6905,3 +6915,5 @@ snapshots:
       youch-core: 0.3.3
 
   zod@3.25.76: {}
+
+  zod@4.6.7: {}
