@@ -47,7 +47,7 @@
     "fpcollect": "^1.0.5",
     "fpscanner": "^1.0.2",
     "loop": "^3.3.6",
-    "puppeteer": "^25.0.0",
+    "puppeteer": "^26.0.0",
     "vitest": "^5.0.0"
   },
   "dependencies": {
