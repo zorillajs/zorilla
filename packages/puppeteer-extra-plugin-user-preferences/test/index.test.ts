@@ -181,6 +181,27 @@ describe('combinedPrefs', () => {
     );
   });
 
+  test('prefers an explicit language and keeps other plugin preferences', async () => {
+    const instance = Plugin({
+      userPrefs: { intl: { accept_languages: 'fr-FR,fr' } },
+    });
+    instance.getDataFromPlugins = vi.fn().mockReturnValue([
+      {
+        value: {
+          intl: { accept_languages: 'en-US,en', selected_languages: 'en-US' },
+          bookmark_bar: { show_on_all_tabs: true },
+        },
+      },
+    ]);
+
+    await instance.beforeLaunch({});
+
+    expect(JSON.parse(instance.data[0].value.contents)).toEqual({
+      intl: { accept_languages: 'fr-FR,fr', selected_languages: 'en-US' },
+      bookmark_bar: { show_on_all_tabs: true },
+    });
+  });
+
   test('should handle multiple plugins providing preferences', async () => {
     const customPrefs = {
       webkit: {
