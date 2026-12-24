@@ -48,7 +48,8 @@
   },
   "dependencies": {
     "@zorilla/puppeteer-extra-plugin": "workspace:*",
-    "debug": "^4.4.3"
+    "debug": "^4.4.3",
+    "deepmerge": "^4.3.1"
   },
   "peerDependencies": {
     "@zorilla/playwright-extra": "^2.0.0",
