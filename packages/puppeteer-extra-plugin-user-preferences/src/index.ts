@@ -78,6 +78,7 @@ class Plugin extends PuppeteerExtraPlugin {
         value: {
           target: 'Profile',
           file: 'Preferences',
+          mergeJson: true,
           contents: JSON.stringify(this.combinedPrefs, null, 2),
         },
       },

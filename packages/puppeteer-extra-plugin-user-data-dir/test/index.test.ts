@@ -238,6 +238,84 @@ describe('writeFilesToProfile', () => {
     expect(fs.readFileSync(filePath, 'utf-8')).toBe(fileContent);
   });
 
+  test('creates missing JSON and replaces configured lists on subsequent merges', async () => {
+    const file = path.join(tempDir, 'Default', 'Preferences');
+    const plugin = Plugin({
+      files: [
+        {
+          target: 'Profile',
+          file: 'Preferences',
+          mergeJson: true,
+          contents: '{"urls":["new"]}',
+        },
+      ],
+    });
+    await plugin.beforeLaunch({ userDataDir: tempDir });
+    expect(JSON.parse(fs.readFileSync(file, 'utf8'))).toEqual({
+      urls: ['new'],
+    });
+    fs.writeFileSync(file, '{"urls":["old"],"keep":true}');
+    await plugin.beforeLaunch({ userDataDir: tempDir });
+    expect(JSON.parse(fs.readFileSync(file, 'utf8'))).toEqual({
+      urls: ['new'],
+      keep: true,
+    });
+  });
+
+  test.each([
+    '{invalid',
+    '[]',
+    'null',
+    '123',
+  ])('leaves invalid existing preferences intact (%s)', async contents => {
+    const file = path.join(tempDir, 'Default', 'Preferences');
+    fs.mkdirSync(path.dirname(file));
+    fs.writeFileSync(file, contents);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      await Plugin({
+        files: [
+          {
+            target: 'Profile',
+            file: 'Preferences',
+            mergeJson: true,
+            contents: '{}',
+          },
+        ],
+      }).beforeLaunch({ userDataDir: tempDir });
+      expect(warn).toHaveBeenCalled();
+      expect(fs.readFileSync(file, 'utf8')).toBe(contents);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  test('reports read errors when merging a profile file', async () => {
+    const file = path.join(tempDir, 'Default', 'Preferences');
+    fs.mkdirSync(file, { recursive: true });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      await Plugin({
+        files: [
+          {
+            target: 'Profile',
+            file: 'Preferences',
+            mergeJson: true,
+            contents: '{}',
+          },
+        ],
+      }).beforeLaunch({ userDataDir: tempDir });
+      expect(warn).toHaveBeenCalledWith(
+        'Warning: Failure writing file',
+        file,
+        expect.anything(),
+        expect.any(Error)
+      );
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   test('should create nested directories when writing files', async () => {
     const fileName = 'nested/dir/test.txt';
     const fileContent = 'nested content';

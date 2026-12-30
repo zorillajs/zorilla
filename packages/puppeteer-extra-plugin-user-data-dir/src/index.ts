@@ -5,6 +5,7 @@ import util from 'node:util';
 import type { PluginRequirements } from '@zorilla/puppeteer-extra-plugin';
 import { PuppeteerExtraPlugin } from '@zorilla/puppeteer-extra-plugin';
 import debugLib from 'debug';
+import merge from 'deepmerge';
 import type { LaunchOptions } from 'puppeteer';
 
 const debug = debugLib('puppeteer-extra-plugin:user-data-dir');
@@ -16,6 +17,7 @@ interface FileToWrite {
   target: string;
   file: string;
   contents: string;
+  mergeJson?: boolean;
 }
 
 interface PluginOptions {
@@ -137,7 +139,29 @@ class Plugin extends PuppeteerExtraPlugin {
         // Create directory structure if it doesn't exist
         const dirPath = path.dirname(filePath);
         await mkdirAsync(dirPath, { recursive: true });
-        await writeFileAsync(filePath, file.contents);
+        let contents = file.contents;
+        if (file.mergeJson === true) {
+          const existing = await fs.promises
+            .readFile(filePath, 'utf8')
+            .catch(err => {
+              if (err.code === 'ENOENT') return '{}';
+              throw err;
+            });
+          const saved = JSON.parse(existing);
+          if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+            throw new Error(
+              'Expected a JSON object in the existing profile file'
+            );
+          }
+          contents = JSON.stringify(
+            merge(saved, JSON.parse(contents), {
+              arrayMerge: (_saved, configured) => configured,
+            }),
+            null,
+            2
+          );
+        }
+        await writeFileAsync(filePath, contents);
         debug(`Wrote file`, filePath);
       } catch (err) {
         console.warn('Warning: Failure writing file', filePath, file, err);
