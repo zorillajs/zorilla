@@ -8,7 +8,7 @@ This is `@zorilla/puppeteer-extra-plugin-user-preferences`, a plugin for the zor
 
 **Key Characteristics:**
 - **Required Dependency**: `@zorilla/puppeteer-extra-plugin-user-data-dir` (automatically loaded)
-- **Plugin Requirements**: `runLast` and `dataFromPlugins` - runs after other plugins to merge all preferences
+- **Plugin Requirements**: `dataFromPlugins` to read contributions at write time
 - **Data Integration**: Exposes data via `userDataDirFile` that the user-data-dir plugin consumes
 - **Type Safety**: Uses recursive `PreferenceValue` type instead of `any` for deep preference objects
 
@@ -36,31 +36,12 @@ cd ../.. && pnpm fix packages/puppeteer-extra-plugin-user-preferences    # Auto-
 
 1. **Registration**: User registers plugin with `puppeteer.use(UserPreferencesPlugin(...))`
 2. **Dependency Loading**: Plugin system automatically loads `user-data-dir` plugin (via `dependencies` getter)
-3. **beforeLaunch Hook**:
-   - Collects `userPreferences` data from all other plugins via `getDataFromPlugins('userPreferences')`
-   - Merges plugin preferences using `merge.all()`
-   - Stores merged result in `_userPrefsFromPlugins`
-4. **Data Exposure** (via `data` getter):
-   - Returns `userDataDirFile` entry containing merged preferences
-   - Format: `{ target: 'Profile', file: 'Preferences', contents: JSON.stringify(...) }`
-5. **File Writing**: The `user-data-dir` plugin reads `userDataDirFile` data and writes the Preferences file
+3. The profile writer requests `userDataDirFile` entries during its launch hook.
+4. Reading the entry's `value` collects current `userPreferences` contributions and serializes the merged preferences. Keep this lookup lazy because the registry enumerates every plugin's `data` before filtering by name.
 
 ### Preference Merging Strategy
 
-```typescript
-// User preferences (from plugin options)
-this.opts.userPrefs
-
-// + Plugin preferences (from other plugins)
-this._userPrefsFromPlugins = merge.all(
-  this.getDataFromPlugins('userPreferences').map(d => d.value)
-)
-
-// = Combined preferences (deep merge)
-this.combinedPrefs = merge(this.opts.userPrefs, this._userPrefsFromPlugins)
-```
-
-Uses `deepmerge` library to handle nested preference objects. User preferences take precedence over plugin preferences in case of conflicts.
+Merge contributions in plugin order with `merge.all()`, then call `merge(contributed, opts.userPrefs, options)`. Explicit scalars win. The array merge option places user entries before plugin entries.
 
 ## Type System
 
@@ -74,6 +55,7 @@ type PreferenceValue =
   | number
   | boolean
   | null
+  | PreferenceValue[]
   | { [key: string]: PreferenceValue };
 ```
 
@@ -137,11 +119,7 @@ instance.getDataFromPlugins = vi.fn().mockReturnValue([
 ]);
 ```
 
-**Test Private Properties**:
-```typescript
-// biome-ignore lint/suspicious/noExplicitAny: Testing private properties
-const privateValue = (instance as any)._userPrefsFromPlugins;
-```
+Verify the serialized profile on consecutive launches with the writer registered both before and after this plugin.
 
 **Coverage Requirements**: 100% coverage on all metrics (statements, branches, functions, lines)
 
