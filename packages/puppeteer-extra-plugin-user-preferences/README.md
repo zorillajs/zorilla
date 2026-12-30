@@ -129,7 +129,7 @@ This recursive type allows deeply nested preference objects while maintaining ty
 ## How It Works
 
 1. **Dependencies**: This plugin automatically loads the `user-data-dir` plugin as a dependency
-2. **Merging**: User-defined preferences are merged with preferences from other plugins
+2. **Merging**: Explicit user preferences take precedence when both the user and a plugin set the same scalar preference. Other plugin preferences are preserved.
 3. **Writing**: The combined preferences are written to the Chrome profile's `Preferences` file before launch
 4. **Plugin Integration**: Other plugins can expose preferences via the `userPreferences` data entry
 

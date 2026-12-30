@@ -86,7 +86,7 @@ class Plugin extends PuppeteerExtraPlugin {
 
   get combinedPrefs(): Record<string, PreferenceValue> {
     const opts = this.opts as Required<PluginOptions>;
-    return merge(opts.userPrefs, this._userPrefsFromPlugins);
+    return merge(this._userPrefsFromPlugins, opts.userPrefs);
   }
 
   override async beforeLaunch(_options: unknown): Promise<void> {
