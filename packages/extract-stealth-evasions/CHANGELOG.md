@@ -1,5 +1,12 @@
 # @zorilla/extract-stealth-evasions
 
+## 2.0.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @zorilla/puppeteer-extra-plugin-stealth@2.0.2
+
 ## 2.0.2
 
 ### Patch Changes
