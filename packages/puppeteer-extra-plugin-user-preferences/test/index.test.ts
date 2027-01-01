@@ -27,16 +27,14 @@ describe('Plugin', () => {
     expect(childClassMembers).toContain('dependencies');
     expect(childClassMembers).toContain('data');
     expect(childClassMembers).toContain('combinedPrefs');
-    expect(childClassMembers).toContain('beforeLaunch');
   });
 
   test('should have requirements set correctly', () => {
     const instance = Plugin();
     const requirements = instance.requirements;
 
-    expect(requirements.has('runLast')).toBe(true);
     expect(requirements.has('dataFromPlugins')).toBe(true);
-    expect(requirements.size).toBe(2);
+    expect(requirements.size).toBe(1);
   });
 
   test('should have dependencies set correctly', () => {
@@ -146,7 +144,7 @@ describe('combinedPrefs', () => {
     expect(instance.combinedPrefs).toEqual(customPrefs);
   });
 
-  test('should merge userPrefs with plugin data', async () => {
+  test('should merge userPrefs with plugin data', () => {
     const customPrefs = {
       webkit: {
         webprefs: {
@@ -169,9 +167,6 @@ describe('combinedPrefs', () => {
       },
     ]);
 
-    // Trigger beforeLaunch to populate _userPrefsFromPlugins
-    await instance.beforeLaunch({});
-
     const combined = instance.combinedPrefs;
 
     expect(combined).toHaveProperty('webkit.webprefs.default_font_size', 22);
@@ -181,7 +176,7 @@ describe('combinedPrefs', () => {
     );
   });
 
-  test('prefers an explicit language and keeps other plugin preferences', async () => {
+  test('prefers an explicit language and keeps other plugin preferences', () => {
     const instance = Plugin({
       userPrefs: { intl: { accept_languages: 'fr-FR,fr' } },
     });
@@ -194,15 +189,13 @@ describe('combinedPrefs', () => {
       },
     ]);
 
-    await instance.beforeLaunch({});
-
     expect(JSON.parse(instance.data[0].value.contents)).toEqual({
       intl: { accept_languages: 'fr-FR,fr', selected_languages: 'en-US' },
       bookmark_bar: { show_on_all_tabs: true },
     });
   });
 
-  test('should handle multiple plugins providing preferences', async () => {
+  test('should handle multiple plugins providing preferences', () => {
     const customPrefs = {
       webkit: {
         webprefs: {
@@ -233,8 +226,6 @@ describe('combinedPrefs', () => {
       },
     ]);
 
-    await instance.beforeLaunch({});
-
     const combined = instance.combinedPrefs;
 
     expect(combined).toHaveProperty('webkit.webprefs.default_font_size', 22);
@@ -249,87 +240,19 @@ describe('combinedPrefs', () => {
   });
 });
 
-describe('beforeLaunch', () => {
-  test('should populate _userPrefsFromPlugins from plugin data', async () => {
-    const instance = Plugin();
-
-    const pluginPrefs = {
-      profile: {
-        default_content_setting_values: {
-          notifications: 2,
-        },
-      },
-    };
-
-    instance.getDataFromPlugins = vi
-      .fn()
-      .mockReturnValue([{ value: pluginPrefs }]);
-
-    await instance.beforeLaunch({});
-
-    const userPrefsFromPlugins = (instance as any)._userPrefsFromPlugins;
-    expect(userPrefsFromPlugins).toEqual(pluginPrefs);
-  });
-
-  test('should merge multiple plugin preferences', async () => {
-    const instance = Plugin();
-
-    instance.getDataFromPlugins = vi.fn().mockReturnValue([
-      {
-        value: {
-          webkit: {
-            webprefs: {
-              default_font_size: 22,
-            },
-          },
-        },
-      },
-      {
-        value: {
-          profile: {
-            default_content_setting_values: {
-              notifications: 2,
-            },
-          },
-        },
-      },
-    ]);
-
-    await instance.beforeLaunch({});
-
-    const userPrefsFromPlugins = (instance as any)._userPrefsFromPlugins;
-    expect(userPrefsFromPlugins).toHaveProperty(
-      'webkit.webprefs.default_font_size',
-      22
-    );
-    expect(userPrefsFromPlugins).toHaveProperty(
-      'profile.default_content_setting_values.notifications',
-      2
-    );
-  });
-
-  test('should call getDataFromPlugins with correct parameter', async () => {
-    const instance = Plugin();
-    instance.getDataFromPlugins = vi.fn().mockReturnValue([]);
-
-    await instance.beforeLaunch({});
-
-    expect(instance.getDataFromPlugins).toHaveBeenCalledWith('userPreferences');
-  });
-
-  test('should handle empty plugin data', async () => {
-    const instance = Plugin();
-    instance.getDataFromPlugins = vi.fn().mockReturnValue([]);
-
-    await expect(instance.beforeLaunch({})).resolves.not.toThrow();
-
-    const userPrefsFromPlugins = (instance as any)._userPrefsFromPlugins;
-    expect(userPrefsFromPlugins).toEqual({});
-  });
+test('only requests preferences when the file value is read', () => {
+  const instance = Plugin();
+  instance.getDataFromPlugins = vi.fn().mockReturnValue([]);
+  const [entry] = instance.data;
+  expect(instance.getDataFromPlugins).not.toHaveBeenCalled();
+  expect(entry.value.contents).toBe('{}');
+  expect(instance.getDataFromPlugins).toHaveBeenCalledExactlyOnceWith(
+    'userPreferences'
+  );
 });
 
 describe('Integration', () => {
-  test('should properly integrate user prefs and plugin prefs', async () => {
+  test('should properly integrate user prefs and plugin prefs', () => {
     const userPrefs = {
       webkit: {
         webprefs: {
@@ -359,8 +282,6 @@ describe('Integration', () => {
     instance.getDataFromPlugins = vi
       .fn()
       .mockReturnValue([{ value: pluginPrefs1 }, { value: pluginPrefs2 }]);
-
-    await instance.beforeLaunch({});
 
     const data = instance.data;
     const contents = JSON.parse(data[0].value.contents);
@@ -395,5 +316,17 @@ describe('Integration', () => {
 
     // Should be formatted with 2 spaces
     expect(data[0].value.contents).toContain('\n  ');
+  });
+});
+
+test('keeps user arrays first and preserves contributor order', () => {
+  const instance = Plugin({ userPrefs: { nested: { items: ['user'] } } });
+  instance.getDataFromPlugins = () =>
+    ['first', 'second'].map(item => ({
+      name: 'userPreferences',
+      value: { nested: { items: [item] } },
+    }));
+  expect(instance.combinedPrefs).toEqual({
+    nested: { items: ['user', 'first', 'second'] },
   });
 });

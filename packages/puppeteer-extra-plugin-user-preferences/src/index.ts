@@ -15,6 +15,7 @@ type PreferenceValue =
   | number
   | boolean
   | null
+  | PreferenceValue[]
   | { [key: string]: PreferenceValue };
 
 interface PluginOptions {
@@ -47,8 +48,6 @@ interface PluginOptions {
  * const browser = await puppeteer.launch()
  */
 class Plugin extends PuppeteerExtraPlugin {
-  private _userPrefsFromPlugins: Record<string, PreferenceValue> = {};
-
   constructor(opts: PluginOptions = {}) {
     super(opts);
   }
@@ -64,38 +63,42 @@ class Plugin extends PuppeteerExtraPlugin {
   }
 
   override get requirements(): PluginRequirements {
-    return new Set(['runLast', 'dataFromPlugins']);
+    return new Set(['dataFromPlugins']);
   }
 
   override get dependencies(): PluginDependencies {
     return new Set(['@zorilla/puppeteer-extra-plugin-user-data-dir']);
   }
 
-  override get data(): PluginData[] {
+  override get data() {
+    // The registry enumerates every plugin's data before filtering by name.
+    // Defer the nested lookup until the profile writer reads this entry.
+    const plugin = this;
     return [
       {
         name: 'userDataDirFile',
-        value: {
-          target: 'Profile',
-          file: 'Preferences',
-          contents: JSON.stringify(this.combinedPrefs, null, 2),
+        get value() {
+          return {
+            target: 'Profile',
+            file: 'Preferences',
+            contents: JSON.stringify(plugin.combinedPrefs, null, 2),
+          };
         },
       },
-    ];
+    ] satisfies PluginData[];
   }
 
   get combinedPrefs(): Record<string, PreferenceValue> {
     const opts = this.opts as Required<PluginOptions>;
-    return merge(this._userPrefsFromPlugins, opts.userPrefs);
-  }
-
-  override async beforeLaunch(_options: unknown): Promise<void> {
-    this._userPrefsFromPlugins = merge.all(
+    const contributed = merge.all<Record<string, PreferenceValue>>(
       this.getDataFromPlugins('userPreferences').map(
         d => d.value as Record<string, PreferenceValue>
       )
-    ) as Record<string, PreferenceValue>;
-    this.debug('_userPrefsFromPlugins', this._userPrefsFromPlugins);
+    );
+    return merge(contributed, opts.userPrefs, {
+      // Keep the original user-first list order while letting user scalars win.
+      arrayMerge: (plugins, user) => structuredClone([...user, ...plugins]),
+    });
   }
 }
 
