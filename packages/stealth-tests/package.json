@@ -28,7 +28,7 @@
     "@zorilla/puppeteer-extra": "workspace:*",
     "@zorilla/puppeteer-extra-plugin-stealth": "workspace:*",
     "playwright": "^1.59.1",
-    "puppeteer": "^25.0.0",
+    "puppeteer": "^26.0.0",
     "typescript": "^7.0.0",
     "vitest": "^5.0.0"
   }
