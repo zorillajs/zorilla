@@ -142,13 +142,19 @@ function getVideoCardInfo(
   };
 }
 
+// CI runners lack a GPU. Select software rendering for tests that create a context.
+const webGLArgs = getDefaultLaunchArgs();
+if (process.env.CI) {
+  webGLArgs.push('--use-angle=swiftshader');
+}
+
 test.skipIf(process.platform === 'win32')(
   'stealth: handles WebGLRenderingContext',
   async () => {
     const puppeteer = addExtra(vanillaPuppeteer).use(Plugin());
     const browser = await puppeteer.launch({
       headless: true,
-      args: getDefaultLaunchArgs(),
+      args: webGLArgs,
     });
     const page = await browser.newPage();
 
@@ -165,7 +171,7 @@ test.skipIf(process.platform === 'win32')(
     const puppeteer = addExtra(vanillaPuppeteer).use(Plugin());
     const browser = await puppeteer.launch({
       headless: true,
-      args: getDefaultLaunchArgs(),
+      args: webGLArgs,
     });
     const page = await browser.newPage();
 
@@ -221,7 +227,7 @@ test.skipIf(process.platform === 'win32')(
     );
     const browser = await puppeteer.launch({
       headless: true,
-      args: getDefaultLaunchArgs(),
+      args: webGLArgs,
     });
     const page = await browser.newPage();
 
