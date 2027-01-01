@@ -1,5 +1,15 @@
 # @zorilla/puppeteer-extra-plugin-user-preferences
 
+## 2.0.2
+
+### Patch Changes
+
+- [#162](https://github.com/zorillajs/zorilla/pull/162) [`2fb08e5`](https://github.com/zorillajs/zorilla/commit/2fb08e58693a818c10373ae34fb111b244ada41a) Thanks [@JustinBeckwith](https://github.com/JustinBeckwith)! - Read plugin preferences when writing each profile so registering user-data-dir first cannot drop or reuse contributions. Preserve user-first array order alongside explicit scalar precedence.
+
+- [#153](https://github.com/zorillajs/zorilla/pull/153) [`594b056`](https://github.com/zorillajs/zorilla/commit/594b0564fab42db306111c80ce33c91df5ea3bb4) Thanks [@kissifrot](https://github.com/kissifrot)! - Give explicit user settings precedence over conflicting scalar preferences contributed by plugins.
+- Updated dependencies []:
+  - @zorilla/playwright-extra@2.0.0
+
 ## 2.0.1
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @zorilla/puppeteer-extra-plugin-stealth
 
+## 2.0.2
+
+### Patch Changes
+
+- Updated dependencies [[`2fb08e5`](https://github.com/zorillajs/zorilla/commit/2fb08e58693a818c10373ae34fb111b244ada41a), [`594b056`](https://github.com/zorillajs/zorilla/commit/594b0564fab42db306111c80ce33c91df5ea3bb4)]:
+  - @zorilla/puppeteer-extra-plugin-user-preferences@2.0.2
+  - @zorilla/playwright-extra@2.0.0
+
 ## 2.0.1
 
 ### Patch Changes
